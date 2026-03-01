@@ -1,0 +1,252 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Notebook by myeya</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Sans MS';
+      background-color: #fefefe;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    
+    .portada {
+      width: 400px;
+      height: 600px;
+      background: repeating-linear-gradient(
+        0deg,
+        #d4ecff,
+        #d4ecff 30px,
+        #ffffff 30px,
+        #ffffff 60px
+      );
+      border: 10px solid #ffccdd;
+      border-left: 60px solid #ffccdd;
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    .titulo {
+      font-size: 2.5em;
+      color: #ff80aa;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 4px;
+      margin-top: 10px;
+    }
+
+    .titulo span {
+      display: inline-block;
+      background-color: #ffe4f0;
+      border-radius: 10px;
+      padding: 5px 10px;
+      margin: 0 3px;
+      transform: rotate(-5deg);
+    }
+
+    .imagen {
+      width: 100px;
+      margin: 15px auto;
+      display: block;
+    }
+
+    .etiqueta {
+      width: 80%;
+      height: 50px;
+      margin: 20px auto;
+      border: 2px solid pink;
+      border-radius: 10px;
+      background-color: white;
+      line-height: 50px;
+      font-size: 1.1em;
+      color: #ff66aa;
+      text-align: center;
+    }
+
+    .decoracion {
+      position: absolute;
+      font-size: 2em;
+    }
+
+    .corazon {
+      color: #ff99cc;
+    }
+
+    .estrella {
+      color: #aeefff;
+    }
+
+    .inferior {
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-size: 0.9em;
+      color: #f199c9;
+    }
+
+  
+    #paginaInterior {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #ffffff;
+      z-index: 10;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cuaderno-abierto {
+      display: flex;
+      width: 800px;
+      height: 600px;
+      box-shadow: 0px 20px 30px rgba(0,0,0,0.2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .hoja {
+      width: 400px;
+      height: 600px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #fff,
+        #fff 25px,
+        #ffc0cb4d 25px,
+        #ffc0cb4d 26px
+      );
+      border-left: 8px solid #ffb6d9;
+      border-right: 8px solid #ffb6d9;
+      padding: 30px;
+      font-size: 1em;
+      color: #555;
+      overflow-y: auto;
+    }
+
+    .hoja h2 {
+      color: #ff69b4;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .cerrar {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      background-color: white;
+      color: #ff69b4;
+      border: 2px solid pink;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 1em;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    @media (max-width: 850px) {
+      .cuaderno-abierto {
+        flex-direction: column;
+        width: 90%;
+        height: auto;
+      }
+
+      .hoja {
+        width: 100%;
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="portada" id="portada" onclick="abrirCuaderno()">
+    <div class="titulo">
+      <span>N</span><span>O</span><span>T</span><span>E</span> BOOK
+    </div>
+
+    <img class="imagen" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG20.png" alt="Peluche Kawaii">
+
+    <div class="etiqueta">DEDICADO A VALE 💗</div>
+
+    <img class="imagen" src="https://pngimg.com/uploads/hello_kitty/hello_kitty_PNG43.png" alt="Sundae Kawaii">
+
+  
+    <div class="decoracion corazon" style="top: 20px; left: 80px;">❤</div>
+    <div class="decoracion estrella" style="top: 50px; right: 50px;">★</div>
+    <div class="decoracion estrella" style="bottom: 80px; left: 40px;">★</div>
+    <div class="decoracion corazon" style="bottom: 60px; right: 80px;">❤</div>
+
+    <div class="inferior">hecho con mucho amor</div>
+  </div>
+
+  <div id="paginaInterior">
+    <button class="cerrar" onclick="cerrarCuaderno()">✿ Cerrar</button>
+
+  <div class="cuaderno-abierto">
+  <div class="hoja">
+    <h2>✧ Lo que siento...✧</h2>
+
+    <p> Es imposible resumir lo que sieto por ti en un espacio tan pequeño; digamos que lo qur tú me haces sentir es una mezcla de todas las emociones lindas que hay en el mundo lo que provocas es tan no se que ya me es imposible escuchar una canción de amor sin pensarte, ya es imposible disimular como me pongo cuando me mandas un mensaje lindo o un audio o UNA FOTO 😍😍, no sabes lo feliz que me pongo cuando veo un mensaje tuyo, o cuando el celular vibra o suena lo primero que hago es mirar si eres tú tan bobo no? ya no puedo estar un día sin hablarte sería de lo peor a veces me pongo a pensar en ti no en como sería estar ahí contigo no sino en ti simplemente en ti y ay sonrio y me enamoro(me fascinan tus cachetes). Es que tú provocas tanto en mi que da rabia, lo valiosa e importante que te has vuelto para mi, además de que hay una infinidad de cosas que me recuerdan a ti como ese sabor a helado con cosas de colores que me dijiste que te gustaba, o cuando veo a monterrosa o cuando veo un gato gordo….. Te amo 💗. </p>
+
+  
+    <img src="https://acortar.link/2GI7pa" 
+          style="width: 70px; border: 4px solid #aeefff; border-radius: 15px; margin: 15px 10px;">
+    <img src="https://acortar.link/pE1n8x" 
+         style="width: 70px; border: 4px solid #aeefff; border-radius: 15px; margin: 15px 10px;">
+    <img src="https://acortar.link/SisbOM" 
+         style="width: 60px; border: 4px solid #ffd6ec; border-radius: 50%; margin: 15px 10px;">
+
+    <h2>TE ADORO MÁS DE LO QUE TE IMAGINAS</h2> 
+
+  </div>
+
+  <div class="hoja"> 
+
+    <h2>✧¡FELIZ ANIVERSARIO!✧</h2> 
+
+    <p>Hoy cumplo un mes como novio de la niña mash llinda y cachetonchita de tooooodo el mundo. Yo se que no hemos hablado mucho estos días entonces voy a aprovechar hoy y esto para decirte las cosas lindas que no he podido decirte de verdad que estoy super feliz de que a pesar de todo me dejes seguir siendo tu novio te lo agradezco de corazón estos meses cada vez mas te quiero este mes me di cuenta de lo que significas para mi, Ha sido una relación exageradamente bonita que espero continue mucho mas tiempo, te quiero dar las gracias y disculparme por todo al mismo tiempo mi cuerpo supongo que podría estar bien sin ti o estando peleado con ti pero mi corazón(que por cierto es tuyo o sea tú eres la reina) no estaría bien así. De verdad que te aprecio un montón no se que hice para estar contigo pero ojalá nunca acabe.
+    <img src="https://acortar.link/IrdeIN" 
+         style="width: 70px; border: 4px solid #ffe4f0; border-radius: 15px; margin: 15px 10px;">
+    <img src="https://n9.cl/735yy" 
+         style="width: 65px; border: 4px solid #ffccdd; border-radius: 15px; margin: 15px 10px;">
+    <img src="https://n9.cl/jzp6j" 
+         style="width: 65px; border: 4px solid #b8e0ff; border-radius: 15px; margin: 15px 10px;">
+
+    <p>Tú haces todo más lindo. Te extraño ya quiero estar contigo abrazados, dandote besos o simplemente estar contigo estar cerca de ti sería lo mejor. 
+<p> Feliz aniversario, amormío 💗. </p>
+<p> Con todo el amor,</p>
+<p> Manu.</p>
+
+  </div>
+</div>
+
+  <script>
+    function abrirCuaderno() {
+      document.getElementById('portada').style.display = 'none';
+      document.getElementById('paginaInterior').style.display = 'flex';
+    }
+
+    function cerrarCuaderno() {
+      document.getElementById('paginaInterior').style.display = 'none';
+      document.getElementById('portada').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
